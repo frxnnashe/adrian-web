@@ -18,6 +18,18 @@ describe("KinesiologyLanding", () => {
     expect(screen.getByText(/entender qué necesitás en todo momento\./i)).toBeInTheDocument();
   });
 
+  it("reemplaza las tres etapas por el relato completo del profesional", () => {
+    render(<KinesiologyLanding />);
+    const section = screen.getByRole("heading", { name: "Un profesional que entiende todo el recorrido." }).closest("section")!;
+    expect(within(section).getByText("Conocer cómo avanzan y cambian las enfermedades respiratorias crónicas permite anticiparse, cuidar mejor cada etapa y tomar decisiones más seguras.")).toBeInTheDocument();
+    expect(within(section).getByText("Mi experiencia abarca todo ese camino: el trabajo en terapia intensiva acompañando a pacientes ventilados complejos, la atención en consultorio a través de evaluaciones, consultas kinésicas y rehabilitación respiratoria, y el cuidado domiciliario para quienes conviven con cuadros crónicos o de alta complejidad.")).toBeInTheDocument();
+    expect(within(section).getByText("Haber transitado estos distintos escenarios me ayuda a entender qué necesita cada persona en cada momento, con un trato claro y adaptado a su vida diaria.")).toBeInTheDocument();
+    for (const name of ["UTI", "Consultorio", "Domicilio"]) {
+      expect(within(section).queryByRole("heading", { name })).not.toBeInTheDocument();
+    }
+    expect(within(section).getByRole("img", { name: /Lic. Adrián Javier Ludovico/i })).toBeInTheDocument();
+  });
+
   it("sitúa las credenciales junto al logo y la capacitación permanente en la introducción de formación", () => {
     render(<KinesiologyLanding />);
     expect(screen.getByText(/Matrícula profesional N.º 675/i).closest(".approach-section")).not.toBeNull();

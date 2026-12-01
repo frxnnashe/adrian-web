@@ -71,6 +71,13 @@ describe("pulmones de partículas", () => {
     expect(airways.some(p => p.x > 0.35 && p.y > 0.7)).toBe(true);
   });
 
+  it("bifurca la tráquea con una rama diagonal y otra que desciende antes de curvarse hacia afuera", () => {
+    const airways = createLungParticles(8800).filter(p => p.airway);
+    const belowFork = airways.filter(p => p.y > 0.18 && p.y < 0.28);
+    expect(belowFork.filter(p => p.x > 0.04 && p.x < 0.2).length).toBeGreaterThan(10);
+    expect(belowFork.filter(p => p.x < -0.2 && p.x > -0.36).length).toBeGreaterThan(10);
+  });
+
   it("distribuye el tejido sin acumulaciones circulares en las terminaciones", () => {
     const particles = createLungParticles(8800);
     const cells = new Map<string, number>();

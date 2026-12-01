@@ -21,19 +21,10 @@ export const navItems = [
   { label: "Preguntas", href: "#preguntas" },
 ];
 
-export const careSettings = [
-  {
-    title: "UTI",
-    description: "Comprender el punto de partida y el proceso de recuperación.",
-  },
-  {
-    title: "Consultorio",
-    description: "Evaluar, entrenar y acompañar con un plan personalizado.",
-  },
-  {
-    title: "Domicilio",
-    description: "Sostener los cuidados y la autonomía en el entorno cotidiano.",
-  },
+export const professionalExperience = [
+  "Conocer cómo avanzan y cambian las enfermedades respiratorias crónicas permite anticiparse, cuidar mejor cada etapa y tomar decisiones más seguras.",
+  "Mi experiencia abarca todo ese camino: el trabajo en terapia intensiva acompañando a pacientes ventilados complejos, la atención en consultorio a través de evaluaciones, consultas kinésicas y rehabilitación respiratoria, y el cuidado domiciliario para quienes conviven con cuadros crónicos o de alta complejidad.",
+  "Haber transitado estos distintos escenarios me ayuda a entender qué necesita cada persona en cada momento, con un trato claro y adaptado a su vida diaria.",
 ];
 
 export type ServiceIcon =

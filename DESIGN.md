@@ -49,6 +49,16 @@ typography:
     fontSize: "0.9rem"
     fontWeight: 700
     lineHeight: 1.18
+  narrative-body:
+    fontFamily: "Source Sans 3, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.8
+  narrative-lead:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(1.3rem, 2vw, 1.75rem)"
+    fontWeight: 400
+    lineHeight: 1.5
 spacing:
   xs: "4px"
   sm: "8px"
@@ -101,7 +111,7 @@ components:
 
 La interfaz expresa el cuidado respiratorio como una trayectoria continua: amplia, respirable y orientada. El fondo celeste abre espacio; el azul marino aporta estructura clínica; el coral marca acciones, hitos y pulsos sin convertir la experiencia en una alarma. La composición equilibra autoridad profesional y cercanía humana con una densidad deliberadamente baja.
 
-La forma distintiva no es un adorno aislado, sino un sistema de recorridos: órbitas en el hero, una línea de progreso entre UTI, consultorio y domicilio, listas secuenciales y paneles que guían la atención. El movimiento explica continuidad y cambio de contexto; nunca sustituye el contenido ni bloquea la interacción.
+La forma distintiva no es un adorno aislado, sino un sistema de recorridos: órbitas en el hero, un relato de experiencia acompañado por tres nodos conectados, listas secuenciales y paneles que guían la atención. El movimiento explica continuidad y cambio de contexto; nunca sustituye el contenido ni bloquea la interacción.
 
 **Key Characteristics:**
 
@@ -226,9 +236,9 @@ Los bordes usan `line` a 1 px para separar sin endurecer. Las imágenes se recor
 
 Header sticky con fondo mezclado, blur de 18 px y borde inferior. En móvil, el botón circular expone `aria-expanded`, el menú aparece bajo el header, se cierra con Escape y devuelve el foco al disparador. Con transparencia reducida, el header usa una superficie opaca sin blur.
 
-### Journey
+### Relato de experiencia
 
-Una pista de 4 px conecta tres etapas mediante gradiente azul–coral y nodos circulares. En escritorio progresa horizontalmente con el scroll; en móvil se vuelve vertical y se presenta completa. El orden semántico no cambia.
+El texto completo del profesional reemplaza la antigua línea UTI → consultorio → domicilio. Se presenta en tres párrafos, con una apertura serif destacada y una medida de lectura de hasta 70 caracteres. Una línea vertical fina con tres nodos coral y azul acompaña el relato como detalle decorativo, oculto para tecnologías de asistencia. En móvil se reduce el ancho del motivo y se conserva una única columna de lectura.
 
 ### FAQ
 
@@ -240,22 +250,22 @@ El hero tiene una escena de pulmones tridimensionales construida con `THREE.Poin
 
 El motor 3D carga de forma diferida al entrar en pantalla. Usa 8.800 puntos en escritorio y 4.400 en pantallas de hasta 760 px, con densidad de píxel limitada. Se suspende fuera del viewport o con la pestaña oculta y libera geometría, material, observadores y renderer al desmontarse. Una silueta SVG determinista mantiene el contenido visible durante la carga y ante falta de WebGL. Por solicitud explícita del cliente, esta escena se anima también con movimiento reducido; el resto de la web conserva esa preferencia.
 
-El retrato transparente aprobado del profesional se ubica junto a “Un profesional que entiende todo el recorrido”, antes de la secuencia UTI → consultorio → domicilio. Usa WebP con alfa, conserva su proporción completa y se apila bajo el texto en móvil.
+El retrato transparente aprobado del profesional se ubica junto a “Un profesional que entiende todo el recorrido”, antes del relato de su experiencia clínica. Usa WebP con alfa, conserva su proporción completa y se apila bajo el texto en móvil.
 
-La anatomía interna usa dos bronquios principales más gruesos y una red de 61 trayectos curvos conectados de forma jerárquica, con 32 terminaciones finas bifurcadas. No incluye círculos ni racimos en los extremos. Las ramificaciones se concentran hacia el centro, con un ancho del 76 % y un recorrido vertical del 64 % respecto de la primera distribución, sin modificar el contorno exterior ni el motor de animación. La ficha profesional se ubica debajo del logo; “Capacitación permanente” acompaña la introducción de Formación. El cierre invita a consultar horarios y disponibilidad de turnos por WhatsApp, sin avisos de información pendiente.
+La anatomía interna usa dos bronquios principales más gruesos y una red de 61 trayectos curvos conectados de forma jerárquica, con 32 terminaciones finas bifurcadas. La bifurcación sigue la referencia marcada por el cliente: en la vista frontal, la rama izquierda desciende en diagonal y la derecha baja primero para luego curvarse hacia afuera. No incluye círculos ni racimos en los extremos. Las ramificaciones se concentran hacia el centro, con un ancho del 76 % y un recorrido vertical del 64 % respecto de la primera distribución, sin modificar el contorno exterior ni el motor de animación. La ficha profesional se ubica debajo del logo; “Capacitación permanente” acompaña la introducción de Formación. El cierre invita a consultar horarios y disponibilidad de turnos por WhatsApp, sin avisos de información pendiente.
 
 El canvas de partículas ocupa todo el hero, de borde a borde, incluyendo el área detrás del titular. La nube inicia fuera de los cuatro extremos y converge en el encuadre aprobado de los pulmones; una proyección extendida conserva su posición y escala. El texto y sus enlaces quedan por encima del canvas, que no intercepta clics. La densidad de píxel limita el render a un máximo aproximado de tres millones de píxeles.
 
-La entrada base revela contenido con opacidad, desplazamiento de 28 px y blur de 8 px durante 700 ms. Los cambios de servicio usan 350 ms con curva expresiva `cubic-bezier(0.16, 1, 0.3, 1)`. La trayectoria usa un spring de rigidez 110, amortiguación 24 y masa 0.4. Los pulmones se ensamblan durante 2,8 s y mantienen una respiración y rotación suaves mientras están visibles.
+La entrada base revela contenido con opacidad, desplazamiento de 28 px y blur de 8 px durante 700 ms. Los cambios de servicio usan 350 ms con curva expresiva `cubic-bezier(0.16, 1, 0.3, 1)`. El relato de experiencia usa una única entrada con `Reveal`. Los pulmones se ensamblan durante 2,8 s y mantienen una respiración y rotación suaves mientras están visibles.
 
-Con `prefers-reduced-motion: reduce`, el scroll suave se desactiva, las animaciones pasan a una sola iteración y sus duraciones y transiciones se reducen a 0.01 ms. `MotionConfig` aplica la preferencia del usuario después de una hidratación determinista; la trayectoria se presenta completa y el contenido permanece visible.
+Con `prefers-reduced-motion: reduce`, el scroll suave se desactiva, las animaciones pasan a una sola iteración y sus duraciones y transiciones se reducen a 0.01 ms. `MotionConfig` aplica la preferencia del usuario después de una hidratación determinista y el contenido permanece visible.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** usar coral solo para acción, selección, foco e hitos que requieren atención.
-- **Do** mantener la secuencia UTI → consultorio → domicilio y adaptar su eje sin alterar su significado.
+- **Do** conservar íntegro el relato en primera persona aprobado por el cliente y su orden de lectura.
 - **Do** conservar foco visible, controles nativos, etiquetas concretas y estados `aria-expanded`, `aria-pressed` o `aria-live` según corresponda.
 - **Do** respetar `prefers-color-scheme`, `prefers-reduced-motion` y `prefers-reduced-transparency` sin perder contenido ni función, con la excepción autorizada de los pulmones.
 - **Do** reservar dimensiones de imágenes, limitar el texto y sostener contraste WCAG AA.

@@ -105,7 +105,9 @@ function createBronchialTree() {
       side * x * 0.76, root[1] + (y - root[1]) * 0.64, z,
     ];
     const primary: BronchialBranch = {
-      start: root, control: position(0.16, 0.58), end: position(0.58, 0.24),
+      start: root,
+      control: side < 0 ? position(0.28, 0.33) : position(0.04, 0.05),
+      end: side < 0 ? position(0.72, -0.08) : position(0.82, -0.08),
       radius: 0.065, terminal: false,
     };
     const descending: BronchialBranch = {
