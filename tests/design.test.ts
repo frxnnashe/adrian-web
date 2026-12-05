@@ -21,6 +21,5 @@ describe("sistema visual", () => {
     expect(css).toMatch(/html\s*\{[\s\S]*?overflow-x:\s*clip;/);
     expect(mobileCss).toContain(".service-detail {\n    min-width: 0;");
     expect(mobileCss).toContain(".brand-figure::before {\n    inset: 7% 0 -6% 7%;");
-    expect(mobileCss).toContain(".service-detail h3 {\n    overflow-wrap: anywhere;");
   });
 });

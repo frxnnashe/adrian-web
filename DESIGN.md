@@ -59,6 +59,16 @@ typography:
     fontSize: "clamp(1.3rem, 2vw, 1.75rem)"
     fontWeight: 400
     lineHeight: 1.5
+  service-title:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "min(clamp(2.45rem, 5vw, 4.5rem), 11cqi)"
+    fontWeight: 600
+    lineHeight: 1.1
+  service-title-mobile:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(1.5rem, 7.5vw, 2.45rem)"
+    fontWeight: 600
+    lineHeight: 1.1
 spacing:
   xs: "4px"
   sm: "8px"
@@ -223,6 +233,7 @@ Los bordes usan `line` a 1 px para separar sin endurecer. Las imágenes se recor
 ### Cards / Containers
 
 - **Panel de servicio:** fondo azul marino, texto claro, radio de panel, sombra ambiental y padding fluido. El cambio de servicio usa fundido y desplazamiento vertical breve.
+- **Títulos de servicios:** usan todo el ancho interior del panel. En escritorio, el tamaño tiene un límite relativo al ancho del contenedor; en móvil, varía entre 1.5rem y 2.45rem. Los saltos se realizan entre palabras, sin dividir términos como “Telerehabilitación” u “oxigenoterapia”.
 - **Tarjeta de perfil:** superficie clara, radio de panel, sombra azul muy tenue y separadores internos.
 - **Metadatos de contacto:** capa coral translúcida con borde blanco suave; no simula datos que todavía no fueron confirmados.
 

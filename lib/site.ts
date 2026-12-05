@@ -52,7 +52,7 @@ export const services: Service[] = [
     description:
       "Un programa personalizado para personas con enfermedades respiratorias crónicas, disnea o cansancio durante las actividades cotidianas.",
     points: [
-      "Entrenamiento muscular aeróbico y de fuerza",
+      "Entrenamiento muscular aeróbico y de fuerza muscular",
       "Educación sobre la enfermedad",
       "Pautas de autocuidado para la vida diaria",
     ],
@@ -63,7 +63,7 @@ export const services: Service[] = [
     title: "Kinesiología y fisioterapia respiratoria",
     shortTitle: "Higiene bronquial",
     description:
-      "Abordaje para procesos respiratorios con aumento de secreciones o dificultad para eliminarlas, orientado a optimizar la higiene bronquial.",
+      "Abordaje para procesos respiratorios con aumento de secreciones respiratorias o dificultad para eliminarlas, orientado a optimizar la higiene bronquial.",
     points: [
       "Técnicas respiratorias personalizadas",
       "Uso de dispositivos para movilizar secreciones",
